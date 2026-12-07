@@ -189,7 +189,7 @@ breaks a page. The full list with dimensions and framing rules is in
 ### Contact channels
 
 - [ ] Confirm which email addresses are current. The site currently shows
-      `info.services@jesrudebconnect.org` as the main address and lists
+      `info.services@jesrudebconnect.com` as the main address and lists
       `info.jcnl@gmail.com` and `jesrudeb.connect@gmail.com` for cargo.
 - [ ] Confirm which phone numbers are current. The site currently shows
       `+234-803-469-0000` for calls and `+234-816-082-6809` for calls and

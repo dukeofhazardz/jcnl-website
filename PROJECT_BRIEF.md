@@ -53,7 +53,7 @@ Offices:
 Channels:
 - Call: +234-803-469-0000
 - WhatsApp / Call: +234-816-082-6809 (wa.me click-to-chat link)
-- Email: info.services@jesrudebconnect.org
+- Email: info.services@jesrudebconnect.com
 - Cargo enquiries: info.jcnl@gmail.com, jesrudeb.connect@gmail.com
 - X: @jesrudeb247
 Flag in the final report that the client should confirm which emails and

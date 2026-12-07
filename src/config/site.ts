@@ -204,10 +204,10 @@ export const contact = {
   },
   email: {
     label: "Email",
-    display: "info.services@jesrudebconnect.org",
-    href: "mailto:info.services@jesrudebconnect.org",
+    display: "info.services@jesrudebconnect.com",
+    href: "mailto:info.services@jesrudebconnect.com",
   },
-  cargoEmails: ["info.jcnl@gmail.com", "jesrudeb.connect@gmail.com"] as readonly string[],
+  cargoEmails: ["info.services@jesrudebconnect.com", "jesrudeb.connect@gmail.com"] as readonly string[],
 } as const;
 
 export const socials = [
