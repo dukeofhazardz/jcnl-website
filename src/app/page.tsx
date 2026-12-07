@@ -84,8 +84,7 @@ export default function HomePage() {
                 </Heading>
               </div>
               <p className="max-w-[34ch] text-small text-ink-500 md:text-right">
-                Six service lines, one company, two offices. Each has its own
-                page on this site.
+                One company, two offices. Explore each service line below.
               </p>
             </div>
           </Reveal>

@@ -27,13 +27,13 @@ blocks. Run the scripts as `cmd /c "npm.cmd run build"` instead.
 
 | Route | Content |
 |---|---|
-| `/` | Home — hero carousel, mission, six-service index, contact |
-| `/about` | Live: the company record, mission, six service lines, both offices |
+| `/` | Home — hero carousel, mission, service-line index, contact |
+| `/about` | Live: the company record, mission, service lines, both offices |
 | `/visa-and-tours` | Live: Tour360, TRAVELCredit, VISA-Assist247, LESS 20.0, timeline, gallery |
 | `/business-services` | Live: four service lines, seven sectors, funding support, eight instruments, two-path CTA |
 | `/cargo-and-freight` | Live: platform, air and sea, scroll-drawn route, cargo desk, quote form |
 | `/integrated-farms` | Live: story, 16-facility grid, values band, location, enquiry |
-| `/engineering` | Live: four capabilities, three sectors, delivery approach, project records, CTA |
+| `/engineering` | Hidden for now — returns 404. Files kept; see the note below. |
 | `/real-estate` | Live: six sample listings, filters, buying steps, enquiry band |
 | `/real-estate/[slug]` | Live: gallery, facts, features, sticky enquiry card, similar listings |
 | `/contact` | Live: two offices, four direct channels, message form with `?service=` preselection, WhatsApp band, closing tagline |
@@ -73,6 +73,14 @@ three sectors as a numbered list), `engineering-approach` (consult, design,
 build, maintain on the deep ink band), `engineering-portfolio` (six empty project
 records) and `engineering-cta` (the sky closing band). Copy lives in
 `src/content/engineering.ts`.
+
+The route is hidden for now (7 Dec 2026): it is out of the nav and the home
+service cards, out of the sitemap (which is built from the nav), and
+`src/app/engineering/page.tsx` returns 404 until the client supplies the items
+listed in `CLIENT_TODO.md`. The original page is kept commented below a
+`notFound()` guard in that file. To bring it back, uncomment the page, the nav
+entry in `src/config/site.ts` and the service card in
+`src/content/page-copy.ts`.
 
 `/business-services` is assembled from `src/components/sections/business/`:
 `business-intro` (the positioning and four service lines), `business-sectors`
@@ -242,21 +250,26 @@ placed on one.
 
 ### Logo
 
-One logo, always on pure white. It carries a fine white glow, so any tint behind
-it reads as a pale box; the header, footer, mobile menu, 404, styleguide and
-splash all give it white. The files and their real intrinsic dimensions live in
-`src/config/site.ts` under `logo`:
+One logo, always on pure white. It carries a soft drop shadow, so any tint
+behind it reads as a grey halo; the header, footer, mobile menu, 404, styleguide
+and splash all give it white. The files and their real intrinsic dimensions live
+in `src/config/site.ts` under `logo`:
 
 | Variant | File | Size | Ground |
 |---|---|---|---|
-| Main (all year) | `public/logos/logo.png` | 1991×789 | pure white only |
-| Christmas | `public/logos/logo-christmas-transparent.png` | 1994×789 | pure white only |
+| Main (all year) | `public/logos/logo.png` | 1991×790 | pure white only |
+| Christmas | `public/logos/logo-christmas.png` | 1991×790 | pure white only |
 
 `src/components/ui/Logo.tsx` wraps the image in a link home and renders both
 variants in one grid cell. Only one is displayed, chosen by
 `data-seasonal-logo` on `<html>`. CSS does the swap, so there is no image
-request after hydration, no flash and no layout shift. The two files are within
-0.15% of the same aspect ratio, so the reserved box does not move.
+request after hydration, no flash and no layout shift. Both files are the same
+size, so the reserved box cannot move.
+
+Both PNGs are transparent. The Christmas artwork was delivered with its
+transparency exported as a grey checkerboard; the background was stripped back
+to alpha without touching the drawing (`scripts/strip-logo-background.mjs`).
+Any replacement must be exported with a real alpha channel, not a checkerboard.
 
 **How the Christmas switch works.** `seasonalLogos` in `src/config/site.ts` is a
 list of date windows. One exists now:
@@ -283,12 +296,13 @@ QA overrides: `?logo=christmas` and `?logo=main` force a variant for the current
 page view only. They are never stored, so a refresh without the query string
 returns to the date-driven logo.
 
-`public/logos/logo-christmas.png` is the client's original. It arrived flattened
-onto a solid black field with no alpha channel, so it cannot sit on white. The
-`-transparent.png` copy was derived from it with an edge-connected flood fill;
-the original is untouched. **Ask the client for a proper transparent export and
-drop it in at the same path** — at 100% zoom there is minor dark speckle around
-the hat and fur edge.
+`public/logos/logo-christmas.png` was delivered with its transparency exported
+as a grey checkerboard (a flat RGB file), so it could not sit on white. The
+checkerboard was stripped in place, leaving the drawing, size and colours alone:
+`node scripts/strip-logo-background.mjs public/logos/logo-christmas.png`. The
+result is a transparent RGBA PNG. Any replacement the client sends must be
+exported with a real alpha channel; if it arrives flattened again, run the same
+script on it.
 
 The old cream/black/white wordmarks (`cream-logo*.png`, `black-logo*.png`,
 `white-logo.png`) have been removed from the working tree; they are still in git
@@ -429,7 +443,7 @@ Any Node host that supports Next 16 (Vercel is the path of least resistance).
 Before the first deploy:
 
 1. Set `NEXT_PUBLIC_SITE_URL` to the real domain.
-2. Upload the client's photography and a transparent Christmas logo export (see
+2. Upload the client's photography (see
    `CLIENT_TODO.md`).
 3. Point the contact API route at an email provider, or leave it returning
    `{ ok: true }` and rely on the WhatsApp and mailto channels.

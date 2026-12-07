@@ -75,21 +75,20 @@ export const site = {
    * One logo, always on white. The file paths live here so the artwork can be
    * replaced without touching a component.
    *
-   * `logo-christmas-transparent.png` is a derived copy: the supplied
-   * `logo-christmas.png` was exported on a solid black field with no alpha,
-   * which cannot sit on white. The original is untouched; replace the derived
-   * file if the client supplies a clean transparent export.
+   * Both files are transparent PNGs. The Christmas artwork arrived with its
+   * transparency exported as a grey checkerboard, which was stripped back to
+   * alpha without touching the drawing; keep any replacement transparent.
    */
   logo: {
     main: {
       src: "/logos/logo.png",
       width: 1991,
-      height: 789,
+      height: 790,
     },
     christmas: {
-      src: "/logos/logo-christmas-transparent.png",
-      width: 1994,
-      height: 789,
+      src: "/logos/logo-christmas.png",
+      width: 1991,
+      height: 790,
     },
     alt: "Jesrudeb@Connect Nigeria Limited (JCNL), Logistics & Business Service Company",
   },
@@ -146,11 +145,18 @@ export const nav: readonly NavItem[] = [
     href: "/integrated-farms",
     blurb: "The JCNL farms business line.",
   },
-  {
-    label: "Engineering",
-    href: "/engineering",
-    blurb: "Civil engineering works and construction.",
-  },
+  // Engineering is hidden for now (2026-12-07). The page, its sections and its
+  // content files are kept at src/app/engineering and src/components/sections/
+  // engineering; the route returns 404 until the client supplies the project
+  // records listed in CLIENT_TODO.md. Uncomment this entry and the matching
+  // entries in src/content/page-copy.ts, and remove the notFound() guard in
+  // src/app/engineering/page.tsx, to bring it back.
+  //
+  // {
+  //   label: "Engineering",
+  //   href: "/engineering",
+  //   blurb: "Civil engineering works and construction.",
+  // },
   {
     label: "Real Estate",
     href: "/real-estate",

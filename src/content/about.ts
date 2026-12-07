@@ -36,9 +36,8 @@ export const aboutPage = {
   },
   services: {
     eyebrow: "What we do",
-    heading: "Six service lines, one company.",
-    intro:
-      "Each service line has its own page. All of them are arranged from Lagos and Abuja.",
+    heading: "Service lines, one company.",
+    intro: "All of them are arranged from Lagos and Abuja.",
   },
   offices: {
     eyebrow: "Where we are",

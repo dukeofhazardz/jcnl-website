@@ -11,6 +11,10 @@ the page. Do not replace a marker with an estimate.
 
 ## Engineering page (`/engineering`)
 
+**This page is currently hidden.** It is out of the navigation and sitemap and
+returns 404 until the items below are supplied; the files are kept and it can be
+switched back on quickly.
+
 The page is built from one client statement: JCNL undertakes civil engineering
 works, construction, facility service management, and design and operational
 training, for the Energy, Transport and Construction sectors. Everything below
@@ -137,14 +141,22 @@ These affect every page, not just Engineering.
 
 ### Brand assets
 
-- [x] Main logo supplied at `public/logos/logo.png` (1991×789, transparent) and
+- [x] Main logo supplied at `public/logos/logo.png` (1991×790, transparent) and
       used all year, always on white.
-- [ ] **Christmas logo:** `logo-christmas.png` arrived flattened onto a solid
-      black field with no alpha channel, so it cannot sit on white. The site
-      currently uses `logo-christmas-transparent.png`, a derived copy; at 100%
-      zoom there is minor dark speckle around the hat and fur edge. Please send a
-      clean transparent export (PNG, same white background removed) and drop it
-      in at the same path.
+- [x] Christmas logo supplied at `public/logos/logo-christmas.png` and made
+      transparent. It arrived with its transparency exported as a grey
+      checkerboard rather than an alpha channel; the checkerboard was stripped
+      and the artwork left untouched. Please export the next one with a real
+      alpha channel (PNG, "transparency" on, not a checkerboard pattern).
+- [ ] The descriptor line in the current artwork reads "Logistics & Business
+      Service Coy" and is cut short; the site's copy and alt text say
+      "Company". Confirm the intended wording and, if it is a truncation, send a
+      re-export with the full line.
+- [ ] Confirm the artwork is final: the current files use flat cyan lettering, a
+      dark maroon orbit ring and a dark green globe, whereas the site's palette
+      and contrast work were built on the earlier glossy sky-blue and red mark.
+      If the new colours are intended, the palette tokens in `globals.css` and
+      the icon set should be re-sampled from them.
 - [ ] Confirm the Christmas window: the site shows it from 20 November through
       14 January inclusive (Lagos time). Change the dates in
       `src/config/site.ts` if the firm prefers a different run.

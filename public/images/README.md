@@ -181,9 +181,9 @@ slots stay empty until a real record replaces a sample.
 
 | File | Size | Ratio | Subject | Notes |
 |---|---|---|---|---|
-| `../logos/cream-logo-transparent.png` | 1989×791 | 2.51:1 | JCNL logo, cream, transparent | Header over hero, mobile menu, footer. Source: `white-logo.png` alpha. |
-| `../logos/black-logo-transparent.png` | 1989×791 | 2.51:1 | JCNL logo, ink, transparent | Header once solid; light grounds. Source: `white-logo.png` alpha. |
-| `og/default.jpg` | 1200×630 | 1.91:1 | Wordmark on jungle green | Default social share card, used by `openGraph.images` and `twitter.images`. |
+| `../logos/logo.png` | 1991×790 | 2.52:1 | JCNL logo, transparent | Header, mobile menu, footer, all year. |
+| `../logos/logo-christmas.png` | 1991×790 | 2.52:1 | JCNL logo, Christmas edition, transparent | Header, mobile menu, footer, 20 Nov–14 Jan. |
+| `og/default.jpg` | 1200×630 | 1.91:1 | Logo on white with a sky grid and sky footer | Default social share card, used by `openGraph.images` and `twitter.images`. |
 | `styleguide/sample.jpg` | 1920×1080 | 16:9 | Demo image for the placeholder | Dev only; may stay missing. |
 
 ## Conventions

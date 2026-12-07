@@ -36,11 +36,11 @@ const christmas = seasonalLogos[0];
  * Both seasonal variants are rendered and CSS shows exactly one, selected by
  * `data-seasonal-logo` on <html>. The class is written by a blocking inline
  * script in the root layout before the body paints, so a hard reload never
- * shows the wrong mark and hydration never swaps an src. The two files are
- * within 0.15% of the same aspect ratio, so the box never moves.
+ * shows the wrong mark and hydration never swaps an src. The two files are the
+ * same size, so the box never moves.
  *
- * The logo is only ever placed on white. It carries a fine white glow, which
- * would read as a pale box on any tinted surface.
+ * The logo is only ever placed on white. It carries a black outline and drop
+ * shadow, which would read as a grey halo on any tinted surface.
  */
 export function Logo({ size = "md", className, priority = false, onClick }: LogoProps) {
   return (

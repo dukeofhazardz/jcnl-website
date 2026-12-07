@@ -19,7 +19,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "JCNL is an indigenous Nigerian company established in 2003, working from Lagos and Abuja across six service lines for private and public sector clients.",
+    "JCNL is an indigenous Nigerian company established in 2003, working from Lagos and Abuja across its service lines for private and public sector clients.",
   path: "/about",
 });
 

@@ -34,8 +34,8 @@ and wordmark. They carry no third-party licence.
 | `real-estate/commercial-building.jpg` | Commercial building exterior | Client-supplied 17 Nov 2026, source to confirm | Client property, unconfirmed |
 | `real-estate/living-space.jpg` | Interior living space | Client-supplied 17 Nov 2026, source to confirm | Client property, unconfirmed |
 | `real-estate/neighbourhood-street.jpg` | Neighbourhood street scene | Client-supplied 17 Nov 2026, source to confirm | Client property, unconfirmed |
-| `../logos/cream-logo-transparent.png` | JCNL logo, cream | Derived from the alpha of the client's `white-logo.png`; originals untouched | Client property |
-| `../logos/black-logo-transparent.png` | JCNL logo, ink | Derived from the alpha of the client's `white-logo.png`; originals untouched | Client property |
+| `../logos/logo.png` | JCNL logo, main | Client-supplied; transparency preserved | Client property |
+| `../logos/logo-christmas.png` | JCNL logo, Christmas edition | Client-supplied; checkerboard background stripped to alpha, drawing untouched | Client property |
 
 
 
@@ -88,7 +88,6 @@ The logo files in `public/logos/` are the property of JESRUDEB@CONNECT NIGERIA
 LIMITED and are used only in the site header, mobile menu, footer, JSON-LD and
 the social share card. They are not licensed to third parties.
 
-The client's `cream-logo.png` and `black-logo.png` arrived with a checkerboard
-baked into the pixels and no alpha channel. The `*-transparent.png` files were
-derived from the alpha of `white-logo.png` and are the files the site uses. The
-originals are preserved unchanged.
+The client's Christmas logo arrived with a checkerboard baked into the pixels
+and no alpha channel. The background was stripped back to alpha in place; the
+artwork itself is unchanged. The main logo was delivered with alpha.

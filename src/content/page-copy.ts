@@ -57,6 +57,7 @@ export const homeServices = [
   { label: "Business Services", href: "/business-services", blurb: "Designs, operational training and facility service management." },
   { label: "Cargo & Freight", href: "/cargo-and-freight", blurb: "Cargo and freight enquiries." },
   { label: "Integrated Farms", href: "/integrated-farms", blurb: "The JCNL farms business line." },
-  { label: "Engineering", href: "/engineering", blurb: "Civil engineering works and construction." },
+  // Engineering is hidden for now; see the note in src/config/site.ts.
+  // { label: "Engineering", href: "/engineering", blurb: "Civil engineering works and construction." },
   { label: "Real Estate", href: "/real-estate", blurb: "Land, homes and commercial space for sale." },
 ] as const;

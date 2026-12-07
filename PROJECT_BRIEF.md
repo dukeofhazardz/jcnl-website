@@ -86,12 +86,12 @@ numbers are current.
   Personality comes from photography, layout and copy, never from hue.
   - Ground: pure white (#ffffff), soft grey (#f6f9fb / #eef3f7) and a
     very light sky tint (#eff9fe / #d9f1fd).
-  - Sky structure, sampled from the logo letter fill (#01BAFC): sky-50
+  - Sky structure, sampled from the logo letter fill (#00B5F7): sky-50
     through sky-900. sky-500 is the logo blue and is used only for
     fills, shapes, icons, dividers and large graphics. Text, links and
     small UI use sky-700 (5.26:1 on white); buttons are sky-700 with
     white text.
-  - Red accent, from the orbit ring (#FC0000 lit to #970000 shadow):
+  - Red accent, from the orbit ring (#BA0118 lit to #640006 shade):
     primary CTA emphasis, badges, status and "new" marks, short
     underlines, active states, hover accents. Controlled, never dominant.
     red-600/700 are the text-safe steps on white.
@@ -102,8 +102,9 @@ numbers are current.
     mid grey (#556b78) for secondary text.
   - Dark bands are rare feature bands only, deep ink/navy from the sky
     scale, never green. The logo never sits on one.
-- Logo: the supplied artwork, always on pure white. It carries a fine
-  white glow, so any tint behind it reads as a pale box. Header, footer,
+- Logo: the supplied artwork, always on pure white. It carries a black
+  outline and drop shadow, so any tint behind it reads as a grey halo.
+  Header, footer,
   mobile menu, styleguide, 404 and splash all give it white. The
   Christmas edition replaces it from 20 November to 14 January (Lagos
   time) via `seasonalLogos` in `src/config/site.ts`.

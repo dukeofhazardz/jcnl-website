@@ -1,17 +1,23 @@
 /**
- * Engineering page.
+ * Engineering page — hidden for now (7 Dec 2026).
  *
- * VERIFIED FACTS ONLY. The copy on this page is built from one client
- * statement: JCNL undertakes civil engineering works, construction, facility
- * service management, and design and operational training, serving the Energy,
- * Transport and Construction sectors.
+ * The route is kept in the tree but returns 404 until the client supplies the
+ * project records, references, credentials and photographs listed in
+ * CLIENT_TODO.md. The nav tab and the home-page service card are commented out
+ * in src/config/site.ts and src/content/page-copy.ts, and the sitemap is built
+ * from the nav, so /engineering is neither linked nor announced.
  *
- * Anything a buyer would normally expect beyond that (named projects,
- * certifications, registrations, portfolio photographs, headcount, equipment)
- * is a visibly marked "[CLIENT TO PROVIDE]" placeholder. Nothing on this page
- * is invented. Open CLIENT_TODO.md at the repo root for the full list of
- * outstanding items.
+ * The original page is kept verbatim below the guard. To restore it: delete
+ * the guard and its import, uncomment the block, and uncomment the nav and
+ * service-card entries.
  */
+import { notFound } from "next/navigation";
+
+export default function EngineeringPage() {
+  notFound();
+}
+
+/*
 import { HeroCarousel } from "@/components/carousel/hero-carousel";
 import { EngineeringApproach } from "@/components/sections/engineering/engineering-approach";
 import { EngineeringCapabilities } from "@/components/sections/engineering/engineering-capabilities";
@@ -48,3 +54,4 @@ export default function EngineeringPage() {
     </>
   );
 }
+*/
