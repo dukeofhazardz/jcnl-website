@@ -41,9 +41,11 @@ const SWIPE_THRESHOLD = 48;
 export function PropertyGallery({
   images,
   title,
+  showPlaceholderText = true,
 }: {
   images: readonly PropertyImage[];
   title: string;
+  showPlaceholderText?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState(false);
@@ -52,8 +54,14 @@ export function PropertyGallery({
   const start = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
 
-  const count = images.length;
-  const current = images[index];
+  // A record can carry a photograph slot before the file arrives. Only the
+  // supplied photographs take part in the gallery, so a pending slot can never
+  // open an empty lightbox.
+  const photos = images.filter(
+    (image): image is PropertyImage & { src: string } => Boolean(image.src),
+  );
+  const count = photos.length;
+  const current = photos[index];
 
   const step = useCallback(
     (delta: number) => {
@@ -98,6 +106,23 @@ export function PropertyGallery({
 
   const fade = reduceMotion ? 0.15 : 0.35;
 
+  if (count === 0) {
+    return (
+      <div className="relative aspect-4/3 overflow-hidden rounded-md bg-sky-50 sm:aspect-16/10">
+        <SmartImage
+          src={null}
+          alt={title}
+          subject={title}
+          width={1600}
+          height={1067}
+          sizes="(min-width: 1024px) 58vw, 94vw"
+          fill
+          showPlaceholderText={showPlaceholderText}
+        />
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="relative aspect-4/3 overflow-hidden rounded-md bg-ink-950 sm:aspect-16/10">
@@ -137,6 +162,7 @@ export function PropertyGallery({
                 sizes="(min-width: 1024px) 58vw, 94vw"
                 fill
                 priority={index === 0}
+                showPlaceholderText={showPlaceholderText}
                 imageClassName="transition-transform duration-500 ease-strong motion-safe:group-hover:scale-[1.015]"
               />
             </motion.div>
@@ -177,7 +203,7 @@ export function PropertyGallery({
 
       {count > 1 ? (
         <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
-          {images.map((image, position) => {
+          {photos.map((image, position) => {
             const active = position === index;
 
             return (
@@ -214,7 +240,7 @@ export function PropertyGallery({
 
       {lightbox && current ? (
         <PropertyLightbox
-          items={images}
+          items={photos}
           index={index}
           title={title}
           onNavigate={setIndex}

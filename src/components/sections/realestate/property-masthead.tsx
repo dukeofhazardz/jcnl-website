@@ -106,6 +106,10 @@ export function PropertyMasthead({ property }: { property: Property }) {
         <p className="mt-8 border-t border-white/15 pt-6 font-display text-display-3 leading-none tracking-[-0.03em]">
           {formatPropertyPrice(property.price)}
         </p>
+
+        {property.priceNote ? (
+          <p className="mt-2 text-small text-sky-100/75">{property.priceNote}</p>
+        ) : null}
       </Container>
     </section>
   );

@@ -16,6 +16,7 @@ import {
   type PropertySort,
 } from "@/content/real-estate";
 import {
+  CLIENT_TO_PROVIDE,
   compareNewest,
   propertyLocationLabel,
   propertyTypeLabels,
@@ -118,7 +119,13 @@ export function PropertyExplorer({
 
   const locationOptions = useMemo(
     () =>
-      [...new Set(properties.map((property) => propertyLocationLabel(property)))],
+      [
+        ...new Set(
+          properties
+            .map((property) => propertyLocationLabel(property))
+            .filter((label) => label !== CLIENT_TO_PROVIDE),
+        ),
+      ],
     [properties],
   );
 

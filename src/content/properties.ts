@@ -6,11 +6,17 @@
  * the same slug: <slug>-1.jpg, <slug>-2.jpg, and so on. Nothing in the page
  * components needs to change.
  *
- * Every record below is a SAMPLE. The client has not supplied a property yet,
- * so no address, price, size, developer, estate or title document is invented.
- * `isPlaceholder` keeps the sample ribbon on the card and the detail page, and
- * keeps the record out of structured data and the sitemap. Replace a record
- * with real data and set `isPlaceholder: false` to publish it.
+ * Only live listings are active. Six SAMPLE records are commented out at the
+ * bottom of the array, with their helpers, so the layout can be reviewed again
+ * without rewriting the data. A sample carries no address, price, size,
+ * developer, estate or title document, and `isPlaceholder: true` would keep it
+ * out of structured data, the sitemap and search results. A real record sets
+ * `isPlaceholder: false` and publishes.
+ *
+ * Optional fields are genuinely optional: a real listing that has no size, no
+ * title document or no photograph yet simply omits them. The components render
+ * only what the record carries, so adding a listing never requires a component
+ * change.
  */
 
 import { site, whatsappHref } from "@/config/site";
@@ -25,10 +31,25 @@ export type PropertyType =
   | "other";
 
 export type PropertyImage = {
-  /** Path under /public. */
-  src: string;
-  /** Required. Describes the intended photograph, not the record. */
+  /** Path under /public. Null while the photograph is still to come. */
+  src: string | null;
+  /** Required. Describes the photograph, or the view still to be supplied. */
   alt: string;
+  /** Real pixel size, used for the social card. Defaults to 1600x1067. */
+  width?: number;
+  height?: number;
+};
+
+/** A direct number for one listing, e.g. the sales line on a flyer. */
+export type PropertyContact = {
+  display: string;
+  href: string;
+};
+
+/** One configuration in a multi-unit development, with its own price. */
+export type PropertyUnitType = {
+  name: string;
+  price: number;
 };
 
 export type Property = {
@@ -41,15 +62,27 @@ export type Property = {
   /** Null renders "Price on request". */
   price: number | null;
   currency: "NGN";
+  /** Qualifies the price: "Per unit", "Starting price. Priced by unit type." */
+  priceNote?: string;
   sizeSqm?: number;
   bedrooms?: number;
   bathrooms?: number;
   summary: string;
   description: string;
   features: string[];
+  /** Unit mix for a development sold in more than one configuration. */
+  unitTypes?: readonly PropertyUnitType[];
+  /** Direct numbers printed on the listing. */
+  contacts?: readonly PropertyContact[];
   /** Only when supplied, e.g. "C of O". */
   titleDocument?: string;
+  /** Empty until photographs arrive; the detail page keeps a quiet frame. */
   images: PropertyImage[];
+  /**
+   * A real listing whose photographs are still to come: the frame stays, but
+   * the shot-list label is suppressed so the page reads as finished.
+   */
+  hideImagePlaceholderText?: boolean;
   featured?: boolean;
   /** ISO date. Used for the "Newest first" sort. */
   listedAt: string;
@@ -74,16 +107,20 @@ export const propertyStatusLabels: Record<PropertyStatus, string> = {
   sold: "Sold",
 };
 
+/*
+ * Sample-listing helpers, kept for reference.
+ *
+ * The six sample records were hidden on 7 December 2026, once two live
+ * listings arrived. To bring a sample back, uncomment this block and the
+ * matching record below, then run the page again.
+ *
 const placeholderLocation = {
   area: CLIENT_TO_PROVIDE,
   city: CLIENT_TO_PROVIDE,
   state: CLIENT_TO_PROVIDE,
 } as const;
 
-/**
- * Three frames per listing: <slug>-1.jpg, <slug>-2.jpg, <slug>-3.jpg.
- * `views` explains what the client should photograph for each slot.
- */
+// Three frames per listing: <slug>-1.jpg, <slug>-2.jpg, <slug>-3.jpg.
 function sampleImages(
   slug: string,
   title: string,
@@ -99,10 +136,105 @@ const sampleSummary =
   "A sample record for layout review. The address, size, price and title document are still to be supplied.";
 
 function sampleDescription(title: string): string {
-  return `This is a placeholder listing for a ${title.toLowerCase()}. It shows how a real property will be presented once JCNL supplies the address, photographs, size, price and title document.\n\nNothing in this record describes a property that is currently for sale.`;
+  return `This is a placeholder listing for a ${title.toLowerCase()}. It shows how a real property will be presented once JCNL supplies the address, photographs, size, price and title document.
+
+Nothing in this record describes a property that is currently for sale.`;
 }
+*/
 
 export const properties: readonly Property[] = [
+  {
+    id: "property-terrace-duplex",
+    slug: "gwarinpa-terrace-duplex",
+    title: "3 units of 4-bedroom terrace duplex + BQ",
+    status: "available",
+    type: "residential",
+    location: { area: "Gwarinpa", city: "Abuja", state: "FCT" },
+    price: 200_000_000,
+    currency: "NGN",
+    priceNote: "Per unit. Net and non-negotiable.",
+    bedrooms: 4,
+    summary:
+      "Three 4-bedroom terrace duplexes with attached BQ in Gwarinpa, Abuja, offered at 90% completion. Priced at ₦200,000,000 per unit.",
+    description:
+      "Three units of 4-bedroom terrace duplex with attached boys' quarters are for sale in Gwarinpa, Abuja. The development is 90% complete: roofed, screeded and painted, with a landscaped compound.\n\nEach unit has four bedrooms, each with its own private balcony, two living areas, a guest toilet, a study, a kitchen with a separate wash room, and an attached self-contained BQ.\n\nFinishing includes marble tile flooring, screeded and painted walls, and brass stair and balcony railings. The price is ₦200,000,000 per unit, net and non-negotiable.",
+    features: [
+      "Four bedrooms, each with a private balcony",
+      "Two living areas",
+      "Guest toilet and study",
+      "Kitchen with a separate wash room",
+      "Attached self-contained BQ",
+      "Marble tile flooring",
+      "Screeded and painted walls",
+      "Brass stair and balcony railings",
+      "Landscaped compound",
+      "90% complete: roofed, screeded and painted",
+    ],
+    images: [],
+    hideImagePlaceholderText: true,
+    listedAt: "2026-12-07",
+    isPlaceholder: false,
+  },
+  {
+    id: "property-blocks-of-flats",
+    slug: "gwarinpa-blocks-of-flats",
+    title: "Luxurious blocks of flats",
+    status: "available",
+    type: "residential",
+    location: { area: "Gwarinpa", city: "Abuja", state: "FCT" },
+    price: 100_000_000,
+    currency: "NGN",
+    priceNote: "Starting price. Priced by unit type.",
+    summary:
+      "Four blocks of eight flats in Gwarinpa, Abuja: 32 units across four configurations, every room en-suite. Prices from ₦100,000,000.",
+    description:
+      "Four blocks of flats are now selling in Gwarinpa, Abuja. Each block holds eight flats, 32 in total, in four configurations: 4-bedroom, 3-bedroom, 3-bedroom pent floor and 2-bedroom. Every room is en-suite.\n\nThe development has 24-hour power, borehole water, good road access and drainage, and 24/7 security. Markets, malls, schools, recreation and a hospital are within reach.\n\nPrices run from ₦100,000,000 for a 2-bedroom flat to ₦150,000,000 for a 4-bedroom. The unit mix below sets out each configuration.",
+    features: [
+      "32 flats across four blocks",
+      "Every room en-suite",
+      "24-hour power",
+      "Borehole water",
+      "Good road access and drainage",
+      "24/7 security",
+      "Close to markets, malls, schools, recreation and a hospital",
+    ],
+    unitTypes: [
+      { name: "4-bedroom", price: 150_000_000 },
+      { name: "3-bedroom", price: 130_000_000 },
+      { name: "3-bedroom pent floor", price: 120_000_000 },
+      { name: "2-bedroom", price: 100_000_000 },
+    ],
+    contacts: [
+      { display: "+234-803-469-0000", href: "tel:+2348034690000" },
+      { display: "+234-816-082-6809", href: "tel:+2348160826809" },
+      { display: "+234-803-507-4079", href: "tel:+2348035074079" },
+    ],
+    images: [
+      {
+        src: "/images/real-estate/gwarinpa-blocks-of-flats-1.jpg",
+        alt: "Gwarinpa blocks of flats, architectural render of the four-storey elevation",
+        width: 591,
+        height: 331,
+      },
+      {
+        src: "/images/real-estate/gwarinpa-blocks-of-flats-2.jpg",
+        alt: "Gwarinpa blocks of flats, built exterior and paved forecourt",
+        width: 1000,
+        height: 750,
+      },
+    ],
+    listedAt: "2026-12-07",
+    isPlaceholder: false,
+  },
+
+  /*
+   * Sample records, hidden on 7 December 2026.
+   *
+   * They stay here so the layout can be reviewed again without rewriting the
+   * data. Uncomment the helper block above and any record below to restore it.
+   * A restored record keeps `isPlaceholder: true`, so it stays out of the
+   * sitemap, structured data and search results.
+   *
   {
     id: "property-01",
     slug: "residential-property",
@@ -223,6 +355,7 @@ export const properties: readonly Property[] = [
     listedAt: "2026-11-12",
     isPlaceholder: true,
   },
+  */
 ];
 
 /** Sold records stay reachable by URL but are hidden from the grid. */

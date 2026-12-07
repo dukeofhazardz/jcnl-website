@@ -34,7 +34,7 @@ blocks. Run the scripts as `cmd /c "npm.cmd run build"` instead.
 | `/cargo-and-freight` | Live: platform, air and sea, scroll-drawn route, cargo desk, quote form |
 | `/integrated-farms` | Live: story, 16-facility grid, values band, location, enquiry |
 | `/engineering` | Hidden for now — returns 404. Files kept; see the note below. |
-| `/real-estate` | Live: six sample listings, filters, buying steps, enquiry band |
+| `/real-estate` | Live: two listings, filters, buying steps, enquiry band |
 | `/real-estate/[slug]` | Live: gallery, facts, features, sticky enquiry card, similar listings |
 | `/contact` | Live: two offices, four direct channels, message form with `?service=` preselection, WhatsApp band, closing tagline |
 | `/styleguide` | Dev only. Returns 404 in production. |
@@ -98,11 +98,13 @@ and the shared enquiry band. `/real-estate/[slug]` adds `property-masthead`,
 lives in `src/content/real-estate.ts`; the listings live in
 `src/content/properties.ts` — see **How to add a property** below.
 
-**The six listings that ship are samples.** They are marked on the card and the
-detail page, they are kept out of the sitemap and the JSON-LD, and their detail
-pages are `noindex`. Nothing on them is invented: no address, price, size,
-developer, estate or title document. Replace a record with real data and set
-`isPlaceholder: false` to publish it.
+**Two live listings ship.** The Gwarinpa terrace duplex and the Gwarinpa blocks
+of flats are indexed and appear in the sitemap and JSON-LD. Six sample records
+are commented out at the bottom of `src/content/properties.ts`, together with
+their helpers, so the layout can be reviewed again without rewriting them.
+Nothing on a live record is invented: a fact the client has not supplied is
+left out. A restored sample keeps `isPlaceholder: true`, which marks it on the
+card and detail page and keeps it out of the index, the sitemap and the JSON-LD.
 
 **Service pages can carry a subject into `/contact`.** The Business
 Services closing cards link to `/contact?service=…`, and the contact page uses
@@ -195,11 +197,9 @@ Accessibility and SEO are stable.
 
 The Real Estate routes were measured the same way, with the untouched home page
 as a control: `/real-estate` scored Performance 45 mobile and 52 desktop while
-`/` scored 50 and 59, CLS 0 on both, Accessibility 100, SEO 100. Two results on
-the sample detail pages are expected and temporary: SEO 69 because they are
-deliberately `noindex`, and Best Practices 96 because each missing sample
-photograph returns a 404 before `<SmartImage>` draws the placeholder. Both clear
-when real records and files replace the samples.
+`/` scored 50 and 59, CLS 0 on both, Accessibility 100, SEO 100. The sample
+records are now commented out, so their detail routes no longer exist. Measure
+the two live listing pages on the target host.
 
 ## SEO and metadata
 
@@ -389,19 +389,30 @@ Everything about a listing lives in one object in
    (`available`, `under-offer` or `sold`), `type` (`land`, `residential`,
    `commercial`, `estate` or `other`), `location`, `price` in whole naira (or
    `null` for "Price on request"), `currency: "NGN"`, and the optional
-   `sizeSqm`, `bedrooms`, `bathrooms`, `titleDocument`, `featured` and
-   `listedAt`. Leave a field out rather than guessing it.
+   `priceNote`, `sizeSqm`, `bedrooms`, `bathrooms`, `titleDocument`, `featured`
+   and `listedAt`. Leave a field out rather than guessing it.
 3. **Write the copy**: one-sentence `summary`, then `description` (a blank line
-   separates paragraphs) and a `features` array. Leave `features: []` if the
-   client has not supplied any; the page shows the `[CLIENT TO PROVIDE]` note.
-4. **Drop the photographs** into `/public/images/real-estate/`, named after the
+   separates paragraphs) and a `features` array. On a live record an omitted
+   feature list simply hides the section. A restored sample shows the
+   `[CLIENT TO PROVIDE]` note instead.
+4. **Add structured extras when they apply**: `unitTypes` for a development
+   sold in several configurations (each with its own price), `contacts` for
+   numbers printed on the listing, and `priceNote` for a qualifier such as
+   "Per unit" or "From". The page renders them only when present.
+5. **Drop the photographs** into `/public/images/real-estate/`, named after the
    slug: `<slug>-1.jpg`, `<slug>-2.jpg`, and so on. Each entry in `images` points
    at one of those paths and carries a real `alt` line. The gallery shows a
-   thumbnail per entry. A missing file renders the branded placeholder, so the
-   layout is reviewable before the photography arrives.
-5. **Set `isPlaceholder: false`** once the record is real. That removes the
+   thumbnail per entry. A record with no photographs uses `images: []` and
+   `hideImagePlaceholderText: true`, which keeps the frame but removes the shot
+   label.
+6. **Set `isPlaceholder: false`** once the record is real. That removes the
    sample ribbon, allows the page to be indexed and adds it to the sitemap and
    the JSON-LD. Until then the record stays out of all three.
+
+A new record needs a rebuild and deploy: the detail routes are generated from
+`generateStaticParams`, and the route is marked `ensureStatic = "navigation"` so
+an unknown slug returns a real 404. A record added to a running server will not
+appear until the next build.
 
 `sold` records stay reachable at their URL but disappear from the grid, the
 similar listings, the prev/next navigation, the sitemap and the structured data.

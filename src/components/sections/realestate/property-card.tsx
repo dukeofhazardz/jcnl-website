@@ -50,6 +50,7 @@ export function PropertyCard({ property }: { property: Property }) {
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
           fill
           variant="background"
+          showPlaceholderText={!property.hideImagePlaceholderText}
           imageClassName="transition-transform duration-500 ease-strong motion-safe:group-hover:scale-[1.04]"
         />
 
@@ -102,6 +103,12 @@ export function PropertyCard({ property }: { property: Property }) {
         >
           {formatPropertyPrice(property.price)}
         </p>
+
+        {property.priceNote ? (
+          <p className="mt-1.5 text-micro uppercase text-ink-500">
+            {property.priceNote}
+          </p>
+        ) : null}
 
         {property.sizeSqm || property.bedrooms || property.bathrooms ? (
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-small text-ink-500">

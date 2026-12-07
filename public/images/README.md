@@ -149,24 +149,32 @@ Hero slides, 1920×1080:
 All six of these files are present. They arrived at 1280px wide (one portrait),
 so they upscale on a large screen; re-export at 1920×1080.
 
-Listing photographs, 1600×1067 (3:2), three per record, named after the record's
-slug in `src/content/properties.ts`. The six sample slugs are listed here; a new
-record adds `<slug>-1.jpg` and so on with no other change:
+Listing photographs, 1600×1067 (3:2), named after the record's slug in
+`src/content/properties.ts`. A new record adds `<slug>-1.jpg` and so on with no
+other change. Number 1 is the card image and the first gallery frame. The two
+live listings:
 
 | Slug | Files | Used by |
 |---|---|---|
-| `residential-property` | `residential-property-1.jpg` … `-3.jpg` | card, gallery, lightbox |
-| `commercial-plot` | `commercial-plot-1.jpg` … `-3.jpg` | card, gallery, lightbox |
-| `estate-land` | `estate-land-1.jpg` … `-3.jpg` | card, gallery, lightbox |
-| `terrace-house` | `terrace-house-1.jpg` … `-3.jpg` | card, gallery, lightbox |
-| `mixed-use-building` | `mixed-use-building-1.jpg` … `-3.jpg` | card, gallery, lightbox |
-| `residential-land` | `residential-land-1.jpg` … `-3.jpg` | card, gallery, lightbox |
+| `gwarinpa-blocks-of-flats` | `gwarinpa-blocks-of-flats-1.jpg`, `-2.jpg` present; 591×331 and 1000×750 | card, gallery, lightbox |
+| `gwarinpa-terrace-duplex` | none yet; the record keeps a quiet frame | card, gallery |
+
+The blocks of flats images arrived from the client on 7 December 2026. The first
+is an architectural render, the second a photograph of the built exterior. Both
+are smaller than the shot list (the render is 591×331); replacing them with
+higher-resolution files at the same paths is all that is needed. The terrace
+duplex has no photograph yet, so its record sets `hideImagePlaceholderText: true`
+and the frame renders without a shot label.
+
+The six sample records are commented out at the bottom of
+`src/content/properties.ts` and need no photographs while hidden. If one is
+restored, its three frames use `<slug>-1.jpg` … `-3.jpg`.
 
 Number 1 is the card image and the first frame in the gallery, so make it the
 strongest exterior or establishing shot. Keep the subject inside the middle of
 the frame: the card crops to 4:3, the gallery frame to 16:10 and the thumbnails
 to 4:3. Do not photograph a building or plot the client has not listed; these
-slots stay empty until a real record replaces a sample.
+slots stay empty until a live record needs them.
 
 ### Contact — `/contact`
 

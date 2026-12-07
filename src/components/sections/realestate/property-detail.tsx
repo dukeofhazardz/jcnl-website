@@ -8,6 +8,7 @@ import { Heading } from "@/components/ui/typography";
 import { realEstatePage } from "@/content/real-estate";
 import {
   CLIENT_TO_PROVIDE,
+  formatNaira,
   propertyLocationLabel,
   propertyStatusLabels,
   propertyTypeLabels,
@@ -56,6 +57,7 @@ export function PropertyDetail({ property }: { property: Property }) {
             <PropertyGallery
               images={property.images}
               title={property.title}
+              showPlaceholderText={!property.hideImagePlaceholderText}
             />
 
             <p className="mt-8 max-w-[62ch] text-lead text-ink-700">
@@ -72,13 +74,15 @@ export function PropertyDetail({ property }: { property: Property }) {
               <SpecRow label={copy.specs.location}>
                 {locationKnown ? location : <ClientTodo />}
               </SpecRow>
-              <SpecRow label={copy.specs.size}>
-                {property.sizeSqm ? (
-                  `${property.sizeSqm.toLocaleString("en-NG")} m²`
-                ) : (
+              {property.sizeSqm ? (
+                <SpecRow label={copy.specs.size}>
+                  {`${property.sizeSqm.toLocaleString("en-NG")} m²`}
+                </SpecRow>
+              ) : property.isPlaceholder ? (
+                <SpecRow label={copy.specs.size}>
                   <ClientTodo />
-                )}
-              </SpecRow>
+                </SpecRow>
+              ) : null}
               {property.bedrooms !== undefined ? (
                 <SpecRow label={copy.specs.bedrooms}>
                   {property.bedrooms}
@@ -108,48 +112,74 @@ export function PropertyDetail({ property }: { property: Property }) {
               </div>
             </div>
 
-            <div className="mt-12 border-t border-ink-900/12 pt-8">
-              <h2 className="font-display text-title text-ink-900">
-                {copy.featuresHeading}
-              </h2>
+            {property.features.length > 0 || property.isPlaceholder ? (
+              <div className="mt-12 border-t border-ink-900/12 pt-8">
+                <h2 className="font-display text-title text-ink-900">
+                  {copy.featuresHeading}
+                </h2>
 
-              {property.features.length > 0 ? (
-                <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                  {property.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-2.5 text-small text-ink-700"
-                    >
-                      <Check
-                        aria-hidden="true"
-                        size={16}
-                        strokeWidth={2}
-                        className="mt-0.5 shrink-0 text-accent-text"
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <div className="mt-4 rounded-sm border border-dashed border-ink-900/20 p-4">
-                  <ClientTodo />
-                  <p className="mt-2 text-small text-ink-500">
-                    {copy.featuresEmpty}
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <div className="mt-10 border-t border-ink-900/12 pt-6">
-              <h2 className="text-micro font-semibold uppercase text-ink-500">
-                {copy.titleDocumentLabel}
-              </h2>
-              <p className="mt-3 text-body text-ink-900">
-                {property.titleDocument ?? (
-                  <ClientTodo>{copy.titleDocumentEmpty}</ClientTodo>
+                {property.features.length > 0 ? (
+                  <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                    {property.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-2.5 text-small text-ink-700"
+                      >
+                        <Check
+                          aria-hidden="true"
+                          size={16}
+                          strokeWidth={2}
+                          className="mt-0.5 shrink-0 text-accent-text"
+                        />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="mt-4 rounded-sm border border-dashed border-ink-900/20 p-4">
+                    <ClientTodo />
+                    <p className="mt-2 text-small text-ink-500">
+                      {copy.featuresEmpty}
+                    </p>
+                  </div>
                 )}
-              </p>
-            </div>
+              </div>
+            ) : null}
+
+            {property.unitTypes?.length ? (
+              <div className="mt-12 border-t border-ink-900/12 pt-8">
+                <h2 className="font-display text-title text-ink-900">
+                  {copy.unitTypesHeading}
+                </h2>
+
+                <dl className="mt-5 divide-y divide-ink-900/10 border-y border-ink-900/10">
+                  {property.unitTypes.map((unit) => (
+                    <div
+                      key={unit.name}
+                      className="flex items-baseline justify-between gap-4 py-3"
+                    >
+                      <dt className="text-small text-ink-700">{unit.name}</dt>
+                      <dd className="font-display text-title leading-none tracking-[-0.02em] text-ink-900">
+                        {formatNaira(unit.price)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
+
+            {property.titleDocument || property.isPlaceholder ? (
+              <div className="mt-10 border-t border-ink-900/12 pt-6">
+                <h2 className="text-micro font-semibold uppercase text-ink-500">
+                  {copy.titleDocumentLabel}
+                </h2>
+                <p className="mt-3 text-body text-ink-900">
+                  {property.titleDocument ?? (
+                    <ClientTodo>{copy.titleDocumentEmpty}</ClientTodo>
+                  )}
+                </p>
+              </div>
+            ) : null}
           </div>
 
           <aside className="lg:col-span-4">

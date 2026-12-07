@@ -67,7 +67,7 @@ export const realEstatePage = {
   intro: {
     eyebrow: "Property for sale",
     heading: "Property, presented plainly.",
-    body: "JCNL lists land, homes and commercial space for sale. Each record carries the facts the team can confirm: type, place, size and price. Where a detail is still outstanding, the listing says so.",
+    body: "JCNL lists land, homes and commercial space for sale. Each live record carries the facts the team can confirm: type, place, size and price.",
     support:
       "Availability, pricing and title documents are checked with the team before any commitment. Ask for the document that matters to you.",
     facts: [
@@ -78,9 +78,6 @@ export const realEstatePage = {
     browse: "Browse listings",
     whatsappLabel: "WhatsApp the team",
     whatsappMessage: "Hello JCNL, I would like to ask about a property.",
-    noteTitle: "Sample listings",
-    note:
-      "The records below are samples for layout review. They carry no address, price, size or title document until the client supplies one.",
   },
 
   listings: {
@@ -167,6 +164,7 @@ export const realEstatePage = {
       `Photograph ${visible} of ${total}`,
     aboutHeading: "About this listing",
     featuresHeading: "Features",
+    unitTypesHeading: "Unit types and prices",
     featuresEmpty: "The feature list for this listing has not been supplied.",
     titleDocumentLabel: "Title document",
     titleDocumentEmpty: "Not supplied.",
@@ -183,6 +181,7 @@ export const realEstatePage = {
       whatsapp: "Enquire on WhatsApp",
       viewing: "Request a viewing",
       call: "Call",
+      contactsLabel: "Listing contacts",
       priceNote: "The price for this listing has not been published.",
       note: "Availability, pricing and documentation are confirmed with our team before any commitment.",
       sampleTitle: "Sample listing",

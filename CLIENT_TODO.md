@@ -73,17 +73,48 @@ Portfolio photographs go under `public/images/engineering/projects/`, slots
 
 ## Real Estate page (`/real-estate`)
 
-The page ships with six **sample** listings so the grid, filters, gallery and
-detail route can be reviewed. Every sample is marked on the card and the detail
-page, is excluded from the sitemap and the structured data, and its page is
-`noindex`. No address, price, size, developer, estate or title document has been
-invented. Replace a sample in `src/content/properties.ts` and set
-`isPlaceholder: false` to publish it; the guide is in `README.md`.
+The page carries two **live** listings supplied on 7 December 2026 — a Gwarinpa
+terrace duplex and the Gwarinpa blocks of flats. Both are in the sitemap, carry
+structured data and are indexable. The six **sample** records are commented out
+at the bottom of `src/content/properties.ts`, with their helpers, so they are
+not rendered or linked anywhere. No address, price, size, developer, estate or
+title document has been invented.
 
-### Each listing
+### Live listings
 
-Supply all of the following for one property, or keep the record as a sample.
-The field names match `src/content/properties.ts`.
+Facts still outstanding for the two published records:
+
+**`gwarinpa-terrace-duplex` — 3 units of 4-bedroom terrace duplex + BQ**
+
+- [ ] Photographs: none were supplied. The detail page keeps a quiet frame with
+      no placeholder label, so the listing reads as finished until photos arrive.
+- [ ] Plot and floor area per unit.
+- [ ] Bathroom count. The brief says four bedrooms, two living areas, a guest
+      toilet and a self-contained BQ, but not how many bathrooms each unit has.
+- [ ] Title document.
+- [ ] Street address within Gwarinpa (the record currently publishes the area,
+      city and state only).
+- [ ] Whether the BQ is included in the ₦200,000,000 unit price.
+- [ ] Payment terms and the expected completion date for the remaining 10%.
+
+**`gwarinpa-blocks-of-flats` — Luxurious blocks of flats**
+
+- [ ] Plot and floor area, and the size of each flat type.
+- [ ] Title document.
+- [ ] Street address within Gwarinpa (area, city and state are published).
+- [ ] Whether a service charge applies, and what it covers.
+- [ ] Completion date and handover terms.
+- [ ] Floor plans for the four unit types.
+- [ ] Confirm that `+234-803-507-4079` belongs to the sales team; the other two
+      numbers match the site contact details.
+- [ ] Confirm the first gallery image is an architectural render and that it may
+      be published as such.
+
+### Adding another listing
+
+Supply all of the following for one property. The field names match
+`src/content/properties.ts`. The six sample records are commented out at the
+bottom of that file if the layout needs reviewing again.
 
 - [ ] `title` — how the property should be named publicly.
 - [ ] `status` — available, under offer, or sold.
@@ -98,12 +129,18 @@ The field names match `src/content/properties.ts`.
       approval of the wording supplied with the record.
 - [ ] `features` — the list of features the seller will stand behind.
 - [ ] `listedAt` — the date the property went on the market.
-- [ ] Photographs: three frames per listing under
-      `public/images/real-estate/<slug>-1.jpg` to `-3.jpg`, 1600×1067.
+- [ ] Photographs: drop files under
+      `public/images/real-estate/<slug>-1.jpg` and onwards, 1600×1067. A record
+      with no photographs keeps a quiet image frame; set
+      `hideImagePlaceholderText: true` while the frame is empty.
+- [ ] `priceNote` when the price needs a qualifier ("Per unit", "From").
+- [ ] `unitTypes` when a development is sold in several configurations.
+- [ ] `contacts` when the flyer prints direct numbers for the listing.
 - [ ] `isPlaceholder: false` — only once everything above is confirmed.
 
-The six sample records to replace: `residential-property`, `commercial-plot`,
-`estate-land`, `terrace-house`, `mixed-use-building`, `residential-land`.
+The six sample records kept for layout review: `residential-property`,
+`commercial-plot`, `estate-land`, `terrace-house`, `mixed-use-building`,
+`residential-land`.
 
 ### Page-level questions
 
@@ -130,6 +167,12 @@ The six sample records to replace: `residential-property`, `commercial-plot`,
 - [ ] Re-export those six at 1920×1080. Four arrived at 1280×853,
       `land-aerial.jpg` at 1280×719 and `residential-exterior.jpg` at 1280×1707,
       so a wide hero upsamples them and the portrait file crops hard.
+- [x] Gwarinpa blocks of flats: two images supplied on 7 December 2026, an
+      architectural render and a photograph of the built exterior. Committed as
+      `real-estate/gwarinpa-blocks-of-flats-1.jpg` and `-2.jpg`. The render is
+      591×331 and the photograph 1000×750, both smaller than the 1600×1067 shot
+      list; higher-resolution originals would improve the gallery.
+- [ ] Gwarinpa terrace duplex: supply exterior and interior photographs.
 - [ ] Do not photograph a property until the owner has agreed to it being listed
       publicly, including any neighbouring plot or building in the frame.
 

@@ -7,10 +7,14 @@ six `/real-estate` slides. They were supplied by the client on 17 November 2026,
 with no licence note and no stated source. **They are committed as client
 property, but the source still has to be confirmed before launch.** The real
 estate files arrived at 1280px, one of them portrait, rather than the 1920×1080
-the shot list asks for; they are usable now and should be re-exported. The
-remaining 34 hero slots, the 18 real-estate listing frames, the engineering
-project records, the `/visa-and-tours` gallery frames and `styleguide/sample.jpg`
-are empty and render the `<SmartImage>` placeholder. The placeholder is generated
+the shot list asks for; they are usable now and should be re-exported. The two
+Gwarinpa blocks-of-flats images arrived from the client on 7 December 2026: an
+architectural render and a photograph of the built exterior. The terrace duplex
+has no photograph yet. The remaining 34 hero slots, the engineering project
+records, the `/visa-and-tours` gallery frames and `styleguide/sample.jpg` are
+empty and render the `<SmartImage>` placeholder. The six sample property records
+are commented out, so their listing frames are not rendered. The placeholder is
+generated
 in code (page-accent gradient, lattice pattern, shot label) from
 `src/content/images.ts`; it is not an image file.
 
@@ -34,6 +38,8 @@ and wordmark. They carry no third-party licence.
 | `real-estate/commercial-building.jpg` | Commercial building exterior | Client-supplied 17 Nov 2026, source to confirm | Client property, unconfirmed |
 | `real-estate/living-space.jpg` | Interior living space | Client-supplied 17 Nov 2026, source to confirm | Client property, unconfirmed |
 | `real-estate/neighbourhood-street.jpg` | Neighbourhood street scene | Client-supplied 17 Nov 2026, source to confirm | Client property, unconfirmed |
+| `real-estate/gwarinpa-blocks-of-flats-1.jpg` | Gwarinpa blocks of flats, architectural render | Client-supplied 7 Dec 2026 | Client property; confirm the render may be published as such |
+| `real-estate/gwarinpa-blocks-of-flats-2.jpg` | Gwarinpa blocks of flats, built exterior | Client-supplied 7 Dec 2026 | Client property |
 | `../logos/logo.png` | JCNL logo, main | Client-supplied; transparency preserved | Client property |
 | `../logos/logo-christmas.png` | JCNL logo, Christmas edition | Client-supplied; checkerboard background stripped to alpha, drawing untouched | Client property |
 

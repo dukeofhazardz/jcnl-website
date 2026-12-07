@@ -35,6 +35,12 @@ type SmartImageProps = {
    * small shot-list note in the top corner. Used behind the hero copy.
    */
   variant?: "default" | "background";
+  /**
+   * Set false for a real listing whose photograph is still to come. The frame
+   * and its tinted field stay; every label, mark and accessible name goes, so
+   * the space reads as an empty frame rather than a missing asset.
+   */
+  showPlaceholderText?: boolean;
 };
 
 /**
@@ -57,6 +63,7 @@ export function SmartImage({
   imageClassName,
   caption,
   variant = "default",
+  showPlaceholderText = true,
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -124,22 +131,24 @@ export function SmartImage({
       {showField ? (
         <div
           className="absolute inset-0"
-          role={showPlaceholder ? "img" : undefined}
+          role={showPlaceholder && showPlaceholderText ? "img" : undefined}
           aria-label={
-            showPlaceholder
+            showPlaceholder && showPlaceholderText
               ? subject
                 ? `Placeholder for: ${subject}${dimensions ? `, ${dimensions}` : ""}`
                 : alt
               : undefined
           }
-          aria-hidden={showPlaceholder ? undefined : true}
+          aria-hidden={
+            showPlaceholder && showPlaceholderText ? undefined : true
+          }
         >
           <GeometricPattern
             variant="lattice"
             className="absolute inset-0 text-sky-500 opacity-[0.14]"
           />
 
-          {variant === "background" ? (
+          {!showPlaceholderText ? null : variant === "background" ? (
             <div className="absolute right-[9%] top-[15%] flex max-w-[24ch] items-start justify-end gap-2 text-right text-[0.6875rem] font-medium uppercase leading-[1.5] tracking-[0.12em] text-ink-700">
               <span
                 aria-hidden="true"

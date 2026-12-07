@@ -120,17 +120,35 @@ export function realEstateListingJsonLd(
           },
         }
       : {}),
-    ...(property.price !== null
+    ...(property.unitTypes?.length
       ? {
+          // A development sold in several configurations publishes the range
+          // rather than pretending the entry price is the only price.
           offers: {
-            "@type": "Offer",
-            price: property.price,
+            "@type": "AggregateOffer",
+            lowPrice: Math.min(
+              ...property.unitTypes.map((unit) => unit.price),
+            ),
+            highPrice: Math.max(
+              ...property.unitTypes.map((unit) => unit.price),
+            ),
+            offerCount: property.unitTypes.length,
             priceCurrency: property.currency,
             availability: availabilityByStatus[property.status],
             url: propertyUrl(property.slug),
           },
         }
-      : {}),
+      : property.price !== null
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: property.price,
+              priceCurrency: property.currency,
+              availability: availabilityByStatus[property.status],
+              url: propertyUrl(property.slug),
+            },
+          }
+        : {}),
     ...(property.bedrooms ? { numberOfBedrooms: property.bedrooms } : {}),
     ...(property.bathrooms
       ? { numberOfBathroomsTotal: property.bathrooms }

@@ -29,8 +29,10 @@ export function PropertyEnquiryCard({ property }: { property: Property }) {
         {formatPropertyPrice(property.price)}
       </p>
 
-      {property.price === null ? (
-        <p className="mt-2 text-small text-ink-500">{copy.priceNote}</p>
+      {property.price === null || property.priceNote ? (
+        <p className="mt-2 text-small text-ink-500">
+          {property.priceNote ?? copy.priceNote}
+        </p>
       ) : null}
 
       <div className="mt-6 grid gap-2.5">
@@ -70,6 +72,32 @@ export function PropertyEnquiryCard({ property }: { property: Property }) {
           {copy.viewing}
         </Button>
       </div>
+
+      {property.contacts?.length ? (
+        <div className="mt-5">
+          <p className="text-micro font-semibold uppercase text-ink-500">
+            {copy.contactsLabel}
+          </p>
+          <ul className="mt-2 grid gap-1.5">
+            {property.contacts.map((entry) => (
+              <li key={entry.href}>
+                <a
+                  href={entry.href}
+                  className="inline-flex items-center gap-2 text-small text-ink-700 underline-offset-4 transition-colors duration-200 hover:text-ink-900 hover:underline"
+                >
+                  <Phone
+                    aria-hidden="true"
+                    size={14}
+                    strokeWidth={1.75}
+                    className="text-accent-text"
+                  />
+                  {entry.display}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <p className="mt-5 border-t border-line pt-4 text-small text-ink-500">
         {copy.note}

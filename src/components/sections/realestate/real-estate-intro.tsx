@@ -1,7 +1,6 @@
 import { ArrowDown, MessageCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { ClientTodo } from "@/components/ui/client-todo";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
@@ -11,7 +10,7 @@ import { whatsappHref } from "@/config/site";
 
 const copy = realEstatePage.intro;
 
-/** What JCNL offers, in plain terms, and what is still outstanding. */
+/** What JCNL offers, in plain terms. */
 export function RealEstateIntro() {
   return (
     <Section
@@ -90,13 +89,6 @@ export function RealEstateIntro() {
                     </div>
                   ))}
                 </dl>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.18}>
-              <div className="mt-8 rounded-md border border-accent-text/25 bg-accent-soft/60 p-4">
-                <ClientTodo>{copy.noteTitle}</ClientTodo>
-                <p className="mt-3 text-small text-ink-700">{copy.note}</p>
               </div>
             </Reveal>
           </div>

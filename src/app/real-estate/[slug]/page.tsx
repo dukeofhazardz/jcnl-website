@@ -3,8 +3,8 @@
  *
  * Every route comes from `src/content/properties.ts` through
  * `generateStaticParams`, so an unknown slug is a 404 rather than an empty page.
- * Placeholder records render in full — that is the point of shipping them — but
- * they are marked, kept out of the sitemap and set to `noindex`.
+ * The route is fully static, which lets the router answer an unknown slug with a
+ * real 404 instead of streaming a 200 shell and discovering the miss mid-render.
  */
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -35,8 +35,11 @@ export function generateStaticParams(): PageParams[] {
   return properties.map((property) => ({ slug: property.slug }));
 }
 
+/** Any slug not returned above is a 404, not a rendered page. */
+export const ensureStatic = "navigation";
+
 /** Only a file that is actually committed can be used as the social card. */
-function existingImage(src: string | undefined): string | null {
+function existingImage(src: string | null | undefined): string | null {
   if (!src) return null;
   const file = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
   return existsSync(file) ? src : null;
@@ -54,8 +57,9 @@ export async function generateMetadata({
     return { title: "Property not found", robots: { index: false } };
   }
 
-  const image = existingImage(property.images[0]?.src);
-  const alt = property.images[0]?.alt ?? property.title;
+  const first = property.images[0];
+  const image = existingImage(first?.src);
+  const alt = first?.alt ?? property.title;
 
   return pageMetadata({
     title: property.title,
@@ -63,7 +67,12 @@ export async function generateMetadata({
     path: `/real-estate/${property.slug}`,
     noindex: property.isPlaceholder,
     image: image
-      ? { src: image, alt, width: 1600, height: 1067 }
+      ? {
+          src: image,
+          alt,
+          width: first?.width ?? 1600,
+          height: first?.height ?? 1067,
+        }
       : undefined,
   });
 }

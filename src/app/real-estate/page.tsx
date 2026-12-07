@@ -2,10 +2,9 @@
  * Real Estate page.
  *
  * The listings come from `src/content/properties.ts`; the copy around them comes
- * from `src/content/real-estate.ts`. Six sample records ship with the page so the
- * grid, filters and detail route can be reviewed. Each one is visibly marked and
- * is excluded from structured data and the sitemap until it is replaced with a
- * real record.
+ * from `src/content/real-estate.ts`. Only live records reach the grid. Six
+ * samples remain in the data file, commented out, so the layout can be reviewed
+ * again without rewriting them.
  */
 import { HeroCarousel } from "@/components/carousel/hero-carousel";
 import { EnquiryBand } from "@/components/sections/enquiry-band";
