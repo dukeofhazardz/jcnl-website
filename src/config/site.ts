@@ -51,7 +51,7 @@ export type EmailLink = {
   address: string;
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://jesrudebconnect.org";
+const siteUrl = "https://jesrudebconnect.com";
 
 export const site = {
   name: "JESRUDEB@CONNECT NIGERIA LIMITED",
