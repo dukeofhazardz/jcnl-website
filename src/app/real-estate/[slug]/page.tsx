@@ -57,9 +57,18 @@ export async function generateMetadata({
     return { title: "Property not found", robots: { index: false } };
   }
 
-  const first = property.images[0];
-  const image = existingImage(first?.src);
-  const alt = first?.alt ?? property.title;
+  const photo = property.images[0];
+  const photoSrc = existingImage(photo?.src);
+  const posterSrc = existingImage(property.video?.poster);
+  // A listing with a clip but no photographs uses the poster as its card, so
+  // that is the image a shared link should carry too.
+  const image = photoSrc ?? posterSrc;
+  const alt =
+    (photoSrc ? photo?.alt : property.video?.posterAlt) ?? property.title;
+  const imageWidth =
+    (photoSrc ? photo?.width : property.video?.width) ?? 1600;
+  const imageHeight =
+    (photoSrc ? photo?.height : property.video?.height) ?? 1067;
 
   return pageMetadata({
     title: property.title,
@@ -70,8 +79,8 @@ export async function generateMetadata({
       ? {
           src: image,
           alt,
-          width: first?.width ?? 1600,
-          height: first?.height ?? 1067,
+          width: imageWidth,
+          height: imageHeight,
         }
       : undefined,
   });
@@ -91,7 +100,9 @@ export default async function PropertyPage({
   const similar = getSimilarProperties(property);
   const listing = realEstateListingJsonLd(
     property,
-    existingImage(property.images[0]?.src) ?? undefined,
+    existingImage(property.images[0]?.src) ??
+      existingImage(property.video?.poster) ??
+      undefined,
   );
   const breadcrumb = breadcrumbJsonLd([
     { name: realEstatePage.detail.breadcrumbHome, path: "/" },

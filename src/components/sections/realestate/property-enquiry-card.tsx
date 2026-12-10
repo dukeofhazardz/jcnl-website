@@ -91,7 +91,12 @@ export function PropertyEnquiryCard({ property }: { property: Property }) {
                     strokeWidth={1.75}
                     className="text-accent-text"
                   />
-                  {entry.display}
+                  <span>
+                    {entry.name ? (
+                      <span className="text-ink-500">{entry.name}: </span>
+                    ) : null}
+                    {entry.display}
+                  </span>
                 </a>
               </li>
             ))}

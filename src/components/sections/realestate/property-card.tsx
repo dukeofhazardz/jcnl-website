@@ -29,7 +29,9 @@ const copy = realEstatePage.listings;
  * button sits above that link so the card has exactly two actions.
  */
 export function PropertyCard({ property }: { property: Property }) {
-  const image = property.images[0];
+  const photo = property.images[0];
+  const photoSrc = photo?.src ?? property.video?.poster ?? null;
+  const photoAlt = photo?.alt ?? property.video?.posterAlt ?? property.title;
   const available = property.status === "available";
 
   return (
@@ -41,9 +43,9 @@ export function PropertyCard({ property }: { property: Property }) {
     >
       <div className="relative aspect-4/3 overflow-hidden bg-ink-950">
         <SmartImage
-          src={image?.src}
-          alt={image?.alt ?? property.title}
-          subject={image?.alt ?? property.title}
+          src={photoSrc}
+          alt={photoAlt}
+          subject={photoAlt}
           role="PROPERTY"
           width={1600}
           height={1067}
@@ -65,6 +67,11 @@ export function PropertyCard({ property }: { property: Property }) {
           >
             {propertyStatusLabels[property.status]}
           </span>
+          {!photo?.src && property.video ? (
+            <span className="rounded-xs border border-white/40 bg-ink-950/55 px-2 py-1 text-micro font-semibold uppercase text-white backdrop-blur-sm">
+              {copy.videoBadge}
+            </span>
+          ) : null}
         </div>
 
         {property.isPlaceholder ? (

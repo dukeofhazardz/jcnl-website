@@ -10,11 +10,13 @@ estate files arrived at 1280px, one of them portrait, rather than the 1920×1080
 the shot list asks for; they are usable now and should be re-exported. The two
 Gwarinpa blocks-of-flats images arrived from the client on 7 December 2026: an
 architectural render and a photograph of the built exterior. The terrace duplex
-has no photograph yet. The remaining 34 hero slots, the engineering project
-records, the `/visa-and-tours` gallery frames and `styleguide/sample.jpg` are
-empty and render the `<SmartImage>` placeholder. The six sample property records
-are commented out, so their listing frames are not rendered. The placeholder is
-generated
+has no photograph yet. The Guzape terrace duplex arrived as a walkthrough video
+on 10 December 2026; its card image is a frame from that clip, and the compressed
+MP4 is served from `public/video/`. The remaining 34 hero slots, the engineering
+project records, the `/visa-and-tours` gallery frames and `styleguide/sample.jpg`
+are empty and render the `<SmartImage>` placeholder. The six sample property
+records are commented out, so their listing frames are not rendered. The
+placeholder is generated
 in code (page-accent gradient, lattice pattern, shot label) from
 `src/content/images.ts`; it is not an image file.
 
@@ -40,6 +42,7 @@ and wordmark. They carry no third-party licence.
 | `real-estate/neighbourhood-street.jpg` | Neighbourhood street scene | Client-supplied 17 Nov 2026, source to confirm | Client property, unconfirmed |
 | `real-estate/gwarinpa-blocks-of-flats-1.jpg` | Gwarinpa blocks of flats, architectural render | Client-supplied 7 Dec 2026 | Client property; confirm the render may be published as such |
 | `real-estate/gwarinpa-blocks-of-flats-2.jpg` | Gwarinpa blocks of flats, built exterior | Client-supplied 7 Dec 2026 | Client property |
+| `real-estate/guzape-terrace-duplex-poster.jpg` | Guzape terrace duplex, frame from the client's walkthrough video | Client-supplied 10 Dec 2026 | Client property |
 | `../logos/logo.png` | JCNL logo, main | Client-supplied; transparency preserved | Client property |
 | `../logos/logo-christmas.png` | JCNL logo, Christmas edition | Client-supplied; checkerboard background stripped to alpha, drawing untouched | Client property |
 

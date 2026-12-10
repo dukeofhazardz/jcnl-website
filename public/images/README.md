@@ -151,13 +151,14 @@ so they upscale on a large screen; re-export at 1920×1080.
 
 Listing photographs, 1600×1067 (3:2), named after the record's slug in
 `src/content/properties.ts`. A new record adds `<slug>-1.jpg` and so on with no
-other change. Number 1 is the card image and the first gallery frame. The two
+other change. Number 1 is the card image and the first gallery frame. The three
 live listings:
 
 | Slug | Files | Used by |
 |---|---|---|
 | `gwarinpa-blocks-of-flats` | `gwarinpa-blocks-of-flats-1.jpg`, `-2.jpg` present; 591×331 and 1000×750 | card, gallery, lightbox |
 | `gwarinpa-terrace-duplex` | none yet; the record keeps a quiet frame | card, gallery |
+| `guzape-terrace-duplex` | no stills yet; `guzape-terrace-duplex-poster.jpg` (360×640) is a frame from the walkthrough video | card, social card, video poster |
 
 The blocks of flats images arrived from the client on 7 December 2026. The first
 is an architectural render, the second a photograph of the built exterior. Both
@@ -165,6 +166,13 @@ are smaller than the shot list (the render is 591×331); replacing them with
 higher-resolution files at the same paths is all that is needed. The terrace
 duplex has no photograph yet, so its record sets `hideImagePlaceholderText: true`
 and the frame renders without a shot label.
+
+The Guzape record publishes a walkthrough clip instead of stills. The video lives
+at `public/video/guzape-terrace-duplex.mp4` (5:41, 360×640 portrait, 16 MB after
+compression), and the poster is a frame from it at its native size. The card and
+the social image use the poster while no photographs exist. Add stills at
+`guzape-terrace-duplex-1.jpg` and onwards when they arrive; the gallery then
+takes over and the clip sits below it.
 
 The six sample records are commented out at the bottom of
 `src/content/properties.ts` and need no photographs while hidden. If one is
@@ -217,9 +225,11 @@ appear at every width. The six `/real-estate` hero slides arrived the same day
 and are in use, so that carousel also shows photographs. Those files are 1280px
 wide (four at 1280×853, `land-aerial.jpg` at 1280×719 and
 `residential-exterior.jpg` at 1280×1707); re-export them at 1920×1080 before
-launch. The remaining 34 hero files, the 18 real-estate listing frames, the
-engineering project records, the `/visa-and-tours` gallery frames and
-`styleguide/sample.jpg` are not there yet; those slots render the placeholder.
+launch. The remaining 34 hero files, the 18 real-estate listing frames that belong to the
+commented-out sample records, the engineering project records, the
+`/visa-and-tours` gallery frames and `styleguide/sample.jpg` are not there yet;
+those slots render the placeholder. The live Guzape record uses a video poster
+instead of a still.
 The logo files in `public/logos/` are present and are used by the header, mobile
 menu and footer.
 

@@ -16,6 +16,7 @@ import {
 } from "@/content/properties";
 import { PropertyEnquiryCard } from "@/components/sections/realestate/property-enquiry-card";
 import { PropertyGallery } from "@/components/sections/realestate/property-gallery";
+import { PropertyVideo } from "@/components/sections/realestate/property-video";
 
 const copy = realEstatePage.detail;
 
@@ -42,6 +43,7 @@ export function PropertyDetail({ property }: { property: Property }) {
     .split(/\n{2,}/)
     .map((entry) => entry.trim())
     .filter(Boolean);
+  const hasPhotos = property.images.some((image) => image.src !== null);
 
   return (
     <Section
@@ -53,12 +55,23 @@ export function PropertyDetail({ property }: { property: Property }) {
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-8">
-            <h2 className="sr-only">{copy.galleryLabel}</h2>
-            <PropertyGallery
-              images={property.images}
-              title={property.title}
-              showPlaceholderText={!property.hideImagePlaceholderText}
-            />
+            {hasPhotos || !property.video ? (
+              <>
+                <h2 className="sr-only">{copy.galleryLabel}</h2>
+                <PropertyGallery
+                  images={property.images}
+                  title={property.title}
+                  showPlaceholderText={!property.hideImagePlaceholderText}
+                />
+              </>
+            ) : null}
+
+            {property.video ? (
+              <PropertyVideo
+                video={property.video}
+                className={hasPhotos ? "mt-8" : undefined}
+              />
+            ) : null}
 
             <p className="mt-8 max-w-[62ch] text-lead text-ink-700">
               {property.summary}

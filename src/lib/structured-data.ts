@@ -149,6 +149,18 @@ export function realEstateListingJsonLd(
             },
           }
         : {}),
+    ...(property.video
+      ? {
+          video: {
+            "@type": "VideoObject",
+            name: property.title,
+            description: property.summary,
+            thumbnailUrl: new URL(property.video.poster, site.url).toString(),
+            contentUrl: new URL(property.video.src, site.url).toString(),
+            uploadDate: property.listedAt,
+          },
+        }
+      : {}),
     ...(property.bedrooms ? { numberOfBedrooms: property.bedrooms } : {}),
     ...(property.bathrooms
       ? { numberOfBathroomsTotal: property.bathrooms }

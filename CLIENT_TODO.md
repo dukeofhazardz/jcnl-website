@@ -73,8 +73,9 @@ Portfolio photographs go under `public/images/engineering/projects/`, slots
 
 ## Real Estate page (`/real-estate`)
 
-The page carries two **live** listings supplied on 7 December 2026 — a Gwarinpa
-terrace duplex and the Gwarinpa blocks of flats. Both are in the sitemap, carry
+The page carries three **live** listings: a Gwarinpa terrace duplex and the
+Gwarinpa blocks of flats, both supplied on 7 December 2026, and a Guzape terrace
+duplex supplied on 10 December 2026. All three are in the sitemap, carry
 structured data and are indexable. The six **sample** records are commented out
 at the bottom of `src/content/properties.ts`, with their helpers, so they are
 not rendered or linked anywhere. No address, price, size, developer, estate or
@@ -82,7 +83,7 @@ title document has been invented.
 
 ### Live listings
 
-Facts still outstanding for the two published records:
+Facts still outstanding for the three published records:
 
 **`gwarinpa-terrace-duplex` — 3 units of 4-bedroom terrace duplex + BQ**
 
@@ -110,6 +111,26 @@ Facts still outstanding for the two published records:
 - [ ] Confirm the first gallery image is an architectural render and that it may
       be published as such.
 
+**`guzape-terrace-duplex` — Spacious 3-bedroom terrace duplex with BQ space**
+
+- [ ] Photographs: none were supplied. The record carries the walkthrough video
+      instead, and its poster frame is the card and social image.
+- [ ] Plot and floor area.
+- [ ] Bathroom count. The brief says all three bedrooms are en-suite and there is
+      a guest toilet; the record publishes three bathrooms.
+- [ ] Street address or plot number within the FHA estate in Guzape (area, city
+      and state are published).
+- [ ] Whether an estate service charge or levy applies, and what it covers.
+- [ ] Whether the boys' quarters is built or the land is merely set aside for
+      one. The page currently says space is set aside.
+- [ ] What the "Net" price excludes, and whether ₦400,000,000 is firm.
+- [ ] Confirm the FHA allocation can be published and supply a copy for
+      verification.
+- [ ] Confirm the walkthrough video was recorded on this unit and may be
+      published, and that JCNL may compress and stream it from the site.
+- [ ] Captions or a transcript for the walkthrough narration, so the clip meets
+      the accessibility bar the rest of the site follows.
+
 ### Adding another listing
 
 Supply all of the following for one property. The field names match
@@ -136,6 +157,10 @@ bottom of that file if the layout needs reviewing again.
 - [ ] `priceNote` when the price needs a qualifier ("Per unit", "From").
 - [ ] `unitTypes` when a development is sold in several configurations.
 - [ ] `contacts` when the flyer prints direct numbers for the listing.
+- [ ] `video` when a walkthrough clip exists: the MP4 under `/public/video/`, a
+      poster frame under `/public/images/real-estate/`, and the clip's real
+      width and height. Keep a portrait phone clip near 360×640 and under about
+      20 MB.
 - [ ] `isPlaceholder: false` — only once everything above is confirmed.
 
 The six sample records kept for layout review: `residential-property`,
@@ -173,6 +198,13 @@ The six sample records kept for layout review: `residential-property`,
       591×331 and the photograph 1000×750, both smaller than the 1600×1067 shot
       list; higher-resolution originals would improve the gallery.
 - [ ] Gwarinpa terrace duplex: supply exterior and interior photographs.
+- [x] Guzape terrace duplex: walkthrough video supplied on 10 December 2026
+      (5:41, 360×640 portrait, 46 MB original). Compressed to 16 MB at
+      `public/video/guzape-terrace-duplex.mp4`, with a poster frame at
+      `real-estate/guzape-terrace-duplex-poster.jpg`.
+- [ ] Guzape terrace duplex: supply exterior and interior photographs, ideally
+      1600×1067, so the listing leads with stills and the clip sits alongside
+      them.
 - [ ] Do not photograph a property until the owner has agreed to it being listed
       publicly, including any neighbouring plot or building in the frame.
 

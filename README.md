@@ -34,7 +34,7 @@ blocks. Run the scripts as `cmd /c "npm.cmd run build"` instead.
 | `/cargo-and-freight` | Live: platform, air and sea, scroll-drawn route, cargo desk, quote form |
 | `/integrated-farms` | Live: story, 16-facility grid, values band, location, enquiry |
 | `/engineering` | Hidden for now — returns 404. Files kept; see the note below. |
-| `/real-estate` | Live: two listings, filters, buying steps, enquiry band |
+| `/real-estate` | Live: three listings, filters, buying steps, enquiry band |
 | `/real-estate/[slug]` | Live: gallery, facts, features, sticky enquiry card, similar listings |
 | `/contact` | Live: two offices, four direct channels, message form with `?service=` preselection, WhatsApp band, closing tagline |
 | `/styleguide` | Dev only. Returns 404 in production. |
@@ -94,12 +94,15 @@ due-diligence note) and `business-cta` (the two enquiry paths). Copy lives in
 live count, a reset and two empty states), `property-card`, `real-estate-process`
 and the shared enquiry band. `/real-estate/[slug]` adds `property-masthead`,
 `property-gallery` (swipe, thumbnails, lazily loaded lightbox),
-`property-enquiry-card`, `property-navigation` and `similar-properties`. Copy
+`property-video`, `property-enquiry-card`, `property-navigation` and
+`similar-properties`. Copy
 lives in `src/content/real-estate.ts`; the listings live in
 `src/content/properties.ts` — see **How to add a property** below.
 
-**Two live listings ship.** The Gwarinpa terrace duplex and the Gwarinpa blocks
-of flats are indexed and appear in the sitemap and JSON-LD. Six sample records
+**Three live listings ship.** The Gwarinpa terrace duplex, the Gwarinpa blocks
+of flats and the Guzape terrace duplex are indexed and appear in the sitemap and
+JSON-LD. The Guzape record carries a walkthrough clip instead of photographs: its
+poster frame is the card image until stills arrive. Six sample records
 are commented out at the bottom of `src/content/properties.ts`, together with
 their helpers, so the layout can be reviewed again without rewriting them.
 Nothing on a live record is invented: a fact the client has not supplied is
@@ -199,7 +202,7 @@ The Real Estate routes were measured the same way, with the untouched home page
 as a control: `/real-estate` scored Performance 45 mobile and 52 desktop while
 `/` scored 50 and 59, CLS 0 on both, Accessibility 100, SEO 100. The sample
 records are now commented out, so their detail routes no longer exist. Measure
-the two live listing pages on the target host.
+the live listing pages on the target host.
 
 ## SEO and metadata
 
@@ -405,7 +408,14 @@ Everything about a listing lives in one object in
    thumbnail per entry. A record with no photographs uses `images: []` and
    `hideImagePlaceholderText: true`, which keeps the frame but removes the shot
    label.
-6. **Set `isPlaceholder: false`** once the record is real. That removes the
+6. **Add a clip when the client supplies one.** Put the compressed MP4 under
+   `/public/video/` and a poster frame from it under
+   `/public/images/real-estate/`; point `video` at both, with the clip's real
+   `width` and `height`. The player replaces the empty gallery when there are no
+   photographs, and the poster becomes the card and social image. Keep the clip
+   near 360×640 for a portrait phone walkthrough and under about 20 MB; the page
+   only fetches metadata until a visitor presses play.
+7. **Set `isPlaceholder: false`** once the record is real. That removes the
    sample ribbon, allows the page to be indexed and adds it to the sitemap and
    the JSON-LD. Until then the record stays out of all three.
 

@@ -113,6 +113,7 @@ export const realEstatePage = {
     emptyReset: "Reset filters",
     viewDetails: "View details",
     enquire: "Enquire",
+    videoBadge: "Video",
   },
 
   process: {
@@ -159,6 +160,8 @@ export const realEstatePage = {
     galleryOpen: "Open photograph",
     galleryPrevious: "Previous photograph",
     galleryNext: "Next photograph",
+    videoLabel: "Walkthrough video",
+    videoFallback: "Download the walkthrough video",
     lightboxClose: "Close",
     lightboxPosition: (visible: number, total: number) =>
       `Photograph ${visible} of ${total}`,

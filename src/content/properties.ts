@@ -42,8 +42,31 @@ export type PropertyImage = {
 
 /** A direct number for one listing, e.g. the sales line on a flyer. */
 export type PropertyContact = {
+  /** The person or desk to ask for, when the brief names one. */
+  name?: string;
   display: string;
   href: string;
+};
+
+/**
+ * A walkthrough or drone clip supplied with a listing.
+ *
+ * The file lives under `/public`, so a new record adds the video and a poster
+ * frame at the paths it names. The poster doubles as the card image while a
+ * listing has no photographs.
+ */
+export type PropertyVideo = {
+  /** Path under /public. MP4 (H.264) plays everywhere the site supports. */
+  src: string;
+  /** A frame from the clip, shown before playback and on the listing card. */
+  poster: string;
+  /** Describes the poster frame itself, which is also the card image. */
+  posterAlt: string;
+  /** Real pixel size, so the player reserves the right shape. */
+  width: number;
+  height: number;
+  /** Describes what the clip shows, for screen readers. */
+  alt: string;
 };
 
 /** One configuration in a multi-unit development, with its own price. */
@@ -78,6 +101,8 @@ export type Property = {
   titleDocument?: string;
   /** Empty until photographs arrive; the detail page keeps a quiet frame. */
   images: PropertyImage[];
+  /** A walkthrough clip, when the client supplies one. */
+  video?: PropertyVideo;
   /**
    * A real listing whose photographs are still to come: the frame stays, but
    * the shot-list label is suppressed so the page reads as finished.
@@ -110,9 +135,9 @@ export const propertyStatusLabels: Record<PropertyStatus, string> = {
 /*
  * Sample-listing helpers, kept for reference.
  *
- * The six sample records were hidden on 7 December 2026, once two live
- * listings arrived. To bring a sample back, uncomment this block and the
- * matching record below, then run the page again.
+ * The six sample records were hidden on 7 December 2026, once live listings
+ * arrived. To bring a sample back, uncomment this block and the matching record
+ * below, then run the page again.
  *
 const placeholderLocation = {
   area: CLIENT_TO_PROVIDE,
@@ -143,6 +168,57 @@ Nothing in this record describes a property that is currently for sale.`;
 */
 
 export const properties: readonly Property[] = [
+  {
+    id: "property-guzape-terrace-duplex",
+    slug: "guzape-terrace-duplex",
+    title: "Spacious 3-bedroom terrace duplex with BQ space",
+    status: "available",
+    type: "residential",
+    location: { area: "Guzape", city: "Abuja", state: "FCT" },
+    price: 400_000_000,
+    currency: "NGN",
+    priceNote: "Net.",
+    bedrooms: 3,
+    bathrooms: 3,
+    titleDocument: "FHA Allocation",
+    summary:
+      "A three-bedroom terrace duplex in the FHA estate at Guzape, Abuja, with two sitting rooms, en-suite bedrooms and land set aside for a boys' quarters. ₦400,000,000, net.",
+    description:
+      "This three-bedroom terrace duplex sits inside the Federal Housing Authority estate in Guzape, Abuja, a secure and fully tarred estate.\n\nInside, two large sitting rooms sit alongside a guest toilet, and the kitchen has its own pantry. All three bedrooms are en-suite, and the master bedroom is exceptionally large. POP ceilings run through every room.\n\nThe front compound parks up to five cars, and part of the land is set aside for a boys' quarters. The price is ₦400,000,000, net, and the title is an FHA allocation.",
+    features: [
+      "Two sitting rooms and a guest toilet",
+      "Three en-suite bedrooms, with a large master",
+      "Kitchen with a separate pantry",
+      "POP ceiling finishes in every room",
+      "Parking for up to five cars",
+      "Land set aside for a boys' quarters",
+      "Fully tarred, secure FHA estate",
+    ],
+    contacts: [
+      {
+        name: "Evelyn",
+        display: "+234-803-507-4079",
+        href: "tel:+2348035074079",
+      },
+      {
+        name: "Walter",
+        display: "+234-803-469-0009",
+        href: "tel:+2348034690009",
+      },
+    ],
+    images: [],
+    video: {
+      src: "/video/guzape-terrace-duplex.mp4",
+      poster: "/images/real-estate/guzape-terrace-duplex-poster.jpg",
+      posterAlt:
+        "A finished room at the Guzape terrace duplex, with sunlight across the tiled floor",
+      width: 360,
+      height: 640,
+      alt: "Walkthrough of the three-bedroom terrace duplex in the FHA estate at Guzape",
+    },
+    listedAt: "2026-12-10",
+    isPlaceholder: false,
+  },
   {
     id: "property-terrace-duplex",
     slug: "gwarinpa-terrace-duplex",
